@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Random Single Math Problem</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  button {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #problem {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f0f4f8;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #2a7ae2;
+  }
+</style>
+</head>
+<body>
+
+<h1>Math Challenge</h1>
+<button id="generateBtn">Show Random Math Problem</button>
+
+<div id="problem"></div>
+
+<script>
+  const mathProblems = [
+    { name: "Addition", problem: "8 + 5 = ?" },
+    { name: "Subtraction", problem: "15 - 7 = ?" },
+    { name: "Multiplication", problem: "6 × 4 = ?" },
+    { name: "Division", problem: "20 ÷ 5 = ?" }
+  ];
+
+  function getRandomProblem() {
+    const index = Math.floor(Math.random() * mathProblems.length);
+    return mathProblems[index];
+  }
+
+  document.getElementById("generateBtn").addEventListener("click", () => {
+    const selected = getRandomProblem();
+    const container = document.getElementById("problem");
+    container.innerHTML = `<div>${selected.name}: ${selected.problem}</div>`;
+  });
+</script>
+
+</body>
+</html>
